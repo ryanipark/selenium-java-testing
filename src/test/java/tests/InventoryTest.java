@@ -28,7 +28,7 @@ public class InventoryTest extends BaseTest {
     void addItemUpdatesCartBadge() {
         inventoryPage.addBackpackToCart();
         assertEquals("1", inventoryPage.getCartBadgeCount());
-    } 
+    }
 
     @Test
     void removeItemRevertsCartBadge() {
@@ -36,7 +36,7 @@ public class InventoryTest extends BaseTest {
         assertEquals("1", inventoryPage.getCartBadgeCount());
 
         inventoryPage.removeBackpackFromCart();
-        assertEquals("", inventoryPage.getCartBadgeCount());   
+        assertTrue(inventoryPage.isCartBadgeAbsent());
     }
 
     @Test

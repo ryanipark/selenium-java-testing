@@ -15,7 +15,7 @@ public class InventoryPage {
 
     private final By inventoryContainer = By.id("inventory_container");
     private final By sortDropdown = By.className("product_sort_container");
-    private final By cartBadge = By.className("shopping_cart_link");
+    private final By cartBadge = By.cssSelector("[data-test='shopping-cart-badge']");
     private final By backpackAddButton = By.id("add-to-cart-sauce-labs-backpack");
     private final By backpackRemoveButton = By.id("remove-sauce-labs-backpack");
     private final By itemPrices = By.className("inventory_item_price");
@@ -32,15 +32,22 @@ public class InventoryPage {
  
     public void addBackpackToCart() {
         wait.until(ExpectedConditions.elementToBeClickable(backpackAddButton)).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(backpackRemoveButton));
     }
     
     public String getCartBadgeCount() {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(cartBadge)).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(cartBadge))
+            .getText()
+            .trim();
     }
 
     public void removeBackpackFromCart() {
         wait.until(ExpectedConditions.elementToBeClickable(backpackRemoveButton)).click();
         wait.until(ExpectedConditions.invisibilityOfElementLocated(backpackRemoveButton));
+    }
+
+    public boolean isCartBadgeAbsent() {
+        return wait.until(ExpectedConditions.invisibilityOfElementLocated(cartBadge));
     }
 
     public void sortByVisibleText(String optionText) {
