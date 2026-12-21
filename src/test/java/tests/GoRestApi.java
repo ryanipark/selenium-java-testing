@@ -25,6 +25,10 @@ public class GoRestApi {
         RestAssured.baseURI = "https://gorest.co.in/public/v3";
     }
 
+
+    /**
+     * Checks that creating a post without a token is blocked with a 401 error.
+     */
     @Test
     void missingAuthPost() {
         String payload = """
@@ -48,6 +52,10 @@ public class GoRestApi {
 
     }
 
+    /**
+     * Checks that sending a fake ID or read_only flag on a new post is either rejected
+     * or ignored by the server, then cleans up the test data.
+     */
     @Test
     void fakeIdandReadyOnlyPost() {
         String token = System.getenv("GOREST_TOKEN");
